@@ -18,7 +18,7 @@ function ArticleCover({ article, image, preview = false }) {
   const [failed, setFailed] = useState(false);
   const cover = image ?? article.cover;
   return <figure className={preview ? 'article-cover article-cover--preview' : 'article-cover'}>
-    {cover?.src && !failed ? <img src={cover.src} alt={cover.alt} loading={preview ? 'lazy' : 'eager'} onError={() => setFailed(true)} /> :
+    {cover?.src && !failed ? <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} style={preview && cover.fit ? { objectFit: cover.fit, background: '#fff' } : undefined} loading={preview ? 'lazy' : 'eager'} onError={() => setFailed(true)} /> :
       <div className="article-cover__placeholder" aria-label="Foto artikel belum tersedia"><span aria-hidden="true">IMG</span><span>NO IMAGE YET</span></div>}
     {!preview && cover?.src && !failed && cover.caption && <figcaption>{cover.caption}</figcaption>}
   </figure>;
@@ -85,6 +85,37 @@ function ShareArticle({ article }) {
   </div>;
 }
 
+function ArticleContents({ article }) {
+  return <nav aria-label="Daftar isi">{article.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}
+    {article.references?.length > 0 && <a href="#references">Referensi</a>}
+  </nav>;
+}
+
+function ArticleBlock({ block }) {
+  if (block.type === 'paragraph') return <p>{block.text}</p>;
+  if (block.type === 'image') return <ArticleCover image={block.image} />;
+  if (block.type === 'code') return <figure className="reading-code">
+    <figcaption>{block.label}</figcaption>
+    <pre tabIndex={0} aria-label={block.label}><code>{block.text}</code></pre>
+  </figure>;
+  if (block.type === 'list') {
+    const List = block.ordered ? 'ol' : 'ul';
+    return <List>{block.items.map((item, index) => <li key={index}>
+      {typeof item === 'string' ? item : <><strong>{item.title}</strong> {item.text}</>}
+    </li>)}</List>;
+  }
+  if (block.type === 'table') return <div className="reading-table" role="region" aria-label={block.caption} tabIndex={0}>
+    <table>
+      <caption>{block.caption}</caption>
+      <thead><tr>{block.headers.map(header => <th scope="col" key={header}>{header}</th>)}</tr></thead>
+      <tbody>{block.rows.map((row, index) => <tr key={index}>{row.map((cell, column) =>
+        column === 0 ? <th scope="row" key={column}>{cell}</th> : <td key={column}>{cell}</td>,
+      )}</tr>)}</tbody>
+    </table>
+  </div>;
+  return null;
+}
+
 export function ArticleReader({ article }) {
   return <div className="reading-layout">
     <article className="reading-article" lang="id">
@@ -95,6 +126,10 @@ export function ArticleReader({ article }) {
         <ArticleMeta article={article} />
         <div className="article-tags">{article.tags?.map(tag => <span key={tag}>{tag}</span>)}</div>
       </header>
+      <details className="reading-contents-mobile">
+        <summary>Daftar isi · {article.sections.length} bagian</summary>
+        <ArticleContents article={article} />
+      </details>
       <ArticleCover key={article.cover?.src} article={article} />
       <div className="reading-body">{article.sections.map(section =>
         <section id={section.id} key={section.id}>
@@ -103,6 +138,7 @@ export function ArticleReader({ article }) {
           {section.paragraphs?.map((paragraph, index) => <p key={index}>{paragraph}</p>)}
           {section.list?.length > 0 && <ul>{section.list.map((point, index) => <li key={index}>{point}</li>)}</ul>}
           {section.quote && <blockquote>{section.quote}</blockquote>}
+          {section.blocks?.map((block, index) => <ArticleBlock key={index} block={block} />)}
         </section>,
       )}</div>
       {article.references?.length > 0 && <section className="reading-references" id="references">
@@ -115,9 +151,7 @@ export function ArticleReader({ article }) {
     </article>
     <aside className="reading-aside" aria-label="Navigasi artikel">
       <p className="label">CONTENTS.TXT</p>
-      <nav aria-label="Daftar isi">{article.sections.map(section => <a key={section.id} href={`#${section.id}`}>{section.title}</a>)}
-        {article.references?.length > 0 && <a href="#references">Referensi</a>}
-      </nav>
+      <ArticleContents article={article} />
       <a className="btn" href="/articles/">← ALL ARTICLES</a>
     </aside>
   </div>;
@@ -141,8 +175,7 @@ export default function ArticlesPage({ pathname = '/articles/' }) {
     try { localStorage.setItem('theme', next); } catch { /* Theme still works. */ }
   }
   return <>
-    <div className="crt" aria-hidden="true" />
-    <header className="nav">
+    <header className="nav writing-nav">
       <a href="/" className="nav__logo" aria-label="Beranda YANNDEV"><span className="logo-mark">Y_</span></a>
       <nav className="nav__links" aria-label="Navigasi utama">
         <a href="/">HOME</a><a href="/articles/" className="is-active" aria-current="page">ARTICLES</a>

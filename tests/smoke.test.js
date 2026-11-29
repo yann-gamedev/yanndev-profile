@@ -28,7 +28,7 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     const listing = renderToStaticMarkup(createElement(ArticlesPage));
     const draft = articles.find(article => article.slug === 'judul-artikel-pertama');
     assert.ok(listing.includes('▸ VIEW'), 'Article listing must show VIEW');
-    const firstArticle = articles.find(article => article.published);
+    const firstArticle = articles.find(article => article.slug === 'paru-paru-borneo-terbakar-istana-pura-pura-buta');
     assert.equal(firstArticle.title, 'Paru-Paru Borneo Terbakar, Istana Pura-Pura Buta');
     assert.ok(listing.includes(`href="/articles/${firstArticle.slug}/"`));
     assert.ok(!listing.includes(draft.title), 'Draft must not be listed');
@@ -45,6 +45,31 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
+    const newest = getPublishedArticles()[0];
+    assert.equal(newest.slug, 'panduan-agent-context-untuk-pemula');
+    assert.ok(listing.indexOf(newest.title) < listing.indexOf(firstArticle.title), 'Newest article must be first');
+    const guide = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${newest.slug}/` }));
+    assert.equal(newest.sections.length, 9);
+    assert.equal((guide.match(/<table>/g) ?? []).length, 4);
+    assert.ok(guide.includes('<th scope="col">File</th>'));
+    assert.ok(guide.includes('<th scope="row">STRUCTURE.md</th>'));
+    assert.ok(guide.includes('<pre tabindex="0" aria-label="AGENT.md"><code># AGENT.md'));
+    assert.ok(guide.includes('<strong>Commit, lalu update dokumen.</strong>'));
+    assert.ok(guide.includes('Transkrip prompt asli'));
+    assert.ok(guide.includes('siapa yang boleh melihat file ini?'));
+    assert.ok(guide.includes('<details class="reading-contents-mobile">'));
+    assert.ok(readingMinutes(newest) > readingMinutes({ ...newest, sections: newest.sections.map(({ blocks, ...section }) => section) }), 'Reading time must include tables, code and lists');
+    for (const image of [newest.cover, ...newest.sections.flatMap(section => (section.blocks ?? []).filter(block => block.type === 'image').map(block => block.image))]) {
+      assert.ok(existsSync(resolve('public', `.${image.src}`)), image.src);
+      assert.ok(guide.includes(`alt="${image.alt}"`));
+    }
+    const escapedBlock = renderToStaticMarkup(createElement(ArticleReader, { article: { ...newest, sections: [{ id: 'safe', title: 'Safe', blocks: [
+      { type: 'code', label: 'Code', text: '<script>alert(1)</script>' },
+      { type: 'table', caption: 'Table', headers: ['Header'], rows: [['<img onerror=alert(1)>']] },
+    ] }] } }));
+    assert.ok(escapedBlock.includes('&lt;script&gt;'));
+    assert.ok(escapedBlock.includes('&lt;img onerror=alert(1)&gt;'));
+    assert.throws(() => getPublishedArticles([{ ...newest, sections: [{ id: 'bad-image', title: 'Image', blocks: [{ type: 'image', image: { src: 'javascript:alert(1)', alt: 'Bad' } }] }] }]));
     const missing = renderToStaticMarkup(createElement(ArticlesPage, { pathname: '/articles/judul-artikel-pertama/' }));
     assert.ok(missing.includes('FILE NOT FOUND'), 'Draft must not have a public reader');
     const fixture = { ...draft, published: true, title: '<script>alert(1)</script>', cover: { src: '/assets/images/zuma.png', alt: 'Foto artikel', caption: 'Kredit foto' } };

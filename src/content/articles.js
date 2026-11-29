@@ -1,7 +1,9 @@
 import borneo from './borneo.js';
+import agentContext from './agent-context.js';
 
 // Duplicate this draft to add an article. Only published: true appears publicly.
 export const articles = [
+  agentContext,
   borneo,
   {
     slug: 'contoh-artikel',
@@ -74,7 +76,13 @@ export const articles = [
 
 export const articleUrl = (article) => `/articles/${article.slug}/`;
 export const readingMinutes = (article) => Math.max(1, Math.ceil(
-  article.sections.map(section => [section.title, ...(section.paragraphs ?? []), ...(section.list ?? []), section.quote ?? ''].join(' '))
+  article.sections.map(section => [section.title, ...(section.paragraphs ?? []), ...(section.list ?? []), section.quote ?? '',
+    ...(section.blocks ?? []).map(block => {
+      if (block.type === 'table') return [block.caption, ...block.headers, ...block.rows.flat()].join(' ');
+      if (block.type === 'list') return block.items.map(item => typeof item === 'string' ? item : `${item.title} ${item.text}`).join(' ');
+      return block.text ?? block.image?.caption ?? '';
+    }),
+  ].join(' '))
     .join(' ').trim().split(/\s+/u).length / 200,
 ));
 
@@ -91,7 +99,9 @@ export function getPublishedArticles(entries = articles) {
         !Array.isArray(article.sections) || !article.sections.length) {
       throw new Error(`Incomplete article: ${article.slug}`);
     }
-    for (const image of [article.cover, ...article.sections.map(section => section.image)].filter(image => image?.src)) {
+    for (const image of [article.cover, ...article.sections.flatMap(section => [section.image,
+      ...(section.blocks ?? []).filter(block => block.type === 'image').map(block => block.image),
+    ])].filter(image => image?.src)) {
       const source = image.src;
       const isLocal = source.startsWith('/assets/') && !/[?#\\]/.test(source) &&
         !source.split('/').some(part => part === '.' || part === '..');
