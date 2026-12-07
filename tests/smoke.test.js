@@ -45,9 +45,27 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
-    const newest = getPublishedArticles()[0];
-    assert.equal(newest.slug, 'panduan-agent-context-untuk-pemula');
-    assert.ok(listing.indexOf(newest.title) < listing.indexOf(firstArticle.title), 'Newest article must be first');
+    const localProducts = getPublishedArticles()[0];
+    assert.equal(localProducts.slug, 'cinta-tanah-air-dalam-keranjang-belanja');
+    assert.equal(localProducts.date, '2026-12-06');
+    assert.ok(listing.indexOf(localProducts.title) < listing.indexOf(firstArticle.title), 'Newest article must be first');
+    const localPage = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${localProducts.slug}/` }));
+    assert.equal(localProducts.sections.length, 6);
+    assert.equal(localProducts.references.length, 19);
+    assert.equal((localPage.match(/<h3>/g) ?? []).length, 6);
+    assert.equal((localPage.match(/<table>/g) ?? []).length, 1);
+    assert.equal((localPage.match(/<strong>/g) ?? []).length, 10);
+    assert.ok(localPage.includes('<th scope="row">Penyerapan tenaga kerja</th>'));
+    assert.ok(localPage.includes('sekitar 97% (119 juta orang)'));
+    assert.ok(localPage.includes('karya bangsanya sendiri.'));
+    assert.ok(localPage.includes('href="#potret-data"'));
+    assert.ok(localPage.includes('Republik Indonesia. (2002). Undang-Undang Nomor 3 Tahun 2002 tentang Pertahanan Negara.</li>'));
+    assert.ok(!localPage.includes('href="undefined"'));
+    assert.ok(!localPage.includes('article-cover'), 'Text-only article must not show photo section');
+    const localPreview = renderToStaticMarkup(createElement(ArticleList, { entries: [localProducts] }));
+    assert.ok(!localPreview.includes('article-cover'), 'Text-only preview must not show photo section');
+    assert.ok(readingMinutes(localProducts) >= 10);
+    const newest = articles.find(article => article.slug === 'panduan-agent-context-untuk-pemula');
     const guide = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${newest.slug}/` }));
     assert.equal(newest.sections.length, 9);
     assert.equal((guide.match(/<table>/g) ?? []).length, 4);

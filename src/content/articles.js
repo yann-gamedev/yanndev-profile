@@ -1,8 +1,10 @@
 import borneo from './borneo.js';
 import agentContext from './agent-context.js';
+import produkLokal from './produk-lokal.js';
 
 // Duplicate this draft to add an article. Only published: true appears publicly.
 export const articles = [
+  produkLokal,
   agentContext,
   borneo,
   {
@@ -117,7 +119,7 @@ export function getPublishedArticles(entries = articles) {
       ids.add(section.id);
     }
     for (const reference of article.references ?? []) {
-      if (!reference.title?.trim() || !/^https?:$/.test(new URL(reference.url).protocol)) {
+      if (!reference.title?.trim() || (reference.url !== undefined && !/^https?:$/.test(new URL(reference.url).protocol))) {
         throw new Error(`Invalid reference in article: ${article.slug}`);
       }
     }

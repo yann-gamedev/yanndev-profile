@@ -17,6 +17,7 @@ function ArticleMeta({ article }) {
 function ArticleCover({ article, image, preview = false }) {
   const [failed, setFailed] = useState(false);
   const cover = image ?? article.cover;
+  if (cover === null) return null;
   return <figure className={preview ? 'article-cover article-cover--preview' : 'article-cover'}>
     {cover?.src && !failed ? <img src={cover.src} alt={cover.alt} width={cover.width} height={cover.height} style={preview && cover.fit ? { objectFit: cover.fit, background: '#fff' } : undefined} loading={preview ? 'lazy' : 'eager'} onError={() => setFailed(true)} /> :
       <div className="article-cover__placeholder" aria-label="Foto artikel belum tersedia"><span aria-hidden="true">IMG</span><span>NO IMAGE YET</span></div>}
@@ -92,6 +93,7 @@ function ArticleContents({ article }) {
 }
 
 function ArticleBlock({ block }) {
+  if (block.type === 'heading') return <h3>{block.text}</h3>;
   if (block.type === 'paragraph') return <p>{block.text}</p>;
   if (block.type === 'image') return <ArticleCover image={block.image} />;
   if (block.type === 'code') return <figure className="reading-code">
@@ -143,8 +145,8 @@ export function ArticleReader({ article }) {
       )}</div>
       {article.references?.length > 0 && <section className="reading-references" id="references">
         <h2>Referensi</h2>
-        <ol>{article.references.map(reference => <li key={reference.url}>
-          <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title} ↗</a>
+        <ol>{article.references.map(reference => <li key={reference.url ?? reference.title}>
+          {reference.url ? <a href={reference.url} target="_blank" rel="noopener noreferrer">{reference.title} ↗</a> : reference.title}
         </li>)}</ol>
       </section>}
       <div className="reading-end"><span className="label">◆ END OF FILE</span><ShareArticle article={article} /></div>
