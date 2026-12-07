@@ -45,7 +45,26 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
-    const culture = getPublishedArticles()[0];
+    const solidarity = getPublishedArticles()[0];
+    assert.equal(solidarity.slug, 'solidaritas-saat-bencana-sebagai-wujud-bela-negara');
+    assert.equal(solidarity.date, '2026-12-07');
+    assert.equal(solidarity.sections.length, 7);
+    assert.equal(solidarity.references.length, 18);
+    assert.ok(html.includes(`href="/articles/${solidarity.slug}/"`), 'Home preview must include new article');
+    const solidarityPage = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${solidarity.slug}/` }));
+    assert.equal((solidarityPage.match(/<table>/g) ?? []).length, 1);
+    assert.equal((solidarityPage.match(/<h3>/g) ?? []).length, 9);
+    assert.equal((solidarityPage.match(/<strong>/g) ?? []).length, 9);
+    assert.ok(solidarityPage.includes('1.926.948 jiwa di 18 kabupaten/kota'));
+    assert.ok(solidarityPage.includes('href="#wujud-nyata-solidaritas"'));
+    assert.ok(solidarityPage.includes('saling menggenggam ketika musibah datang.'));
+    assert.ok(solidarityPage.includes('Penanggulangan Bencana.</li>'));
+    assert.ok(!solidarityPage.includes('article-cover'));
+    assert.ok(readingMinutes(solidarity) >= 8);
+    const solidarityPreview = renderToStaticMarkup(createElement(ArticleList, { entries: [solidarity] }));
+    assert.ok(!solidarityPreview.includes('article-cover'));
+    const culture = articles.find(article => article.slug === 'melestarikan-budaya-lokal-sebagai-wujud-bela-negara');
+    assert.ok(listing.indexOf(solidarity.title) < listing.indexOf(culture.title), 'New entry must lead articles on same date');
     assert.equal(culture.slug, 'melestarikan-budaya-lokal-sebagai-wujud-bela-negara');
     assert.equal(culture.date, '2026-12-07');
     assert.equal(culture.sections.length, 7);
