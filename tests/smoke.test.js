@@ -45,7 +45,27 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
-    const gambling = getPublishedArticles()[0];
+    const culture = getPublishedArticles()[0];
+    assert.equal(culture.slug, 'melestarikan-budaya-lokal-sebagai-wujud-bela-negara');
+    assert.equal(culture.date, '2026-12-07');
+    assert.equal(culture.sections.length, 7);
+    assert.equal(culture.references.length, 17);
+    assert.ok(html.includes(`href="/articles/${culture.slug}/"`), 'Home preview must include new article');
+    assert.ok(listing.includes(`href="/articles/${culture.slug}/"`));
+    const culturePage = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${culture.slug}/` }));
+    assert.equal((culturePage.match(/<table>/g) ?? []).length, 2);
+    assert.equal((culturePage.match(/<h3>/g) ?? []).length, 14);
+    assert.ok(culturePage.includes('<th scope="row">Post-Gen Z</th><td>61,7%</td>'));
+    assert.ok(culturePage.includes('<th scope="row">Ekonomi Budaya</th><td>29,50</td>'));
+    assert.ok(culturePage.includes('href="#wujud-nyata-pelestarian"'));
+    assert.ok(culturePage.includes('cepat atau lambat hanya akan tinggal sebagai cerita.'));
+    assert.ok(culturePage.includes('Pasal 32 ayat (1).</li>'));
+    assert.ok(!culturePage.includes('article-cover'));
+    assert.ok(readingMinutes(culture) >= 8);
+    const culturePreview = renderToStaticMarkup(createElement(ArticleList, { entries: [culture] }));
+    assert.ok(!culturePreview.includes('article-cover'));
+    const gambling = articles.find(article => article.slug === 'kalah-sebelum-bermain-melawan-judi-online');
+    assert.ok(listing.indexOf(culture.title) < listing.indexOf(gambling.title), 'New entry must lead articles on same date');
     assert.equal(gambling.slug, 'kalah-sebelum-bermain-melawan-judi-online');
     assert.equal(gambling.date, '2026-12-07');
     assert.equal(gambling.sections.length, 7);
