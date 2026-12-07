@@ -45,7 +45,26 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
-    const hoaks = getPublishedArticles()[0];
+    const gambling = getPublishedArticles()[0];
+    assert.equal(gambling.slug, 'kalah-sebelum-bermain-melawan-judi-online');
+    assert.equal(gambling.date, '2026-12-07');
+    assert.equal(gambling.sections.length, 7);
+    assert.equal(gambling.references.length, 23);
+    assert.ok(html.includes(`href="/articles/${gambling.slug}/"`), 'Home preview must include new article');
+    const gamblingPage = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${gambling.slug}/` }));
+    assert.equal((gamblingPage.match(/<table>/g) ?? []).length, 1);
+    assert.equal((gamblingPage.match(/<h3>/g) ?? []).length, 13);
+    assert.equal((gamblingPage.match(/<strong>/g) ?? []).length, 14);
+    assert.ok(gamblingPage.includes('<th scope="row">Semester I 2026</th><td>Rp86,82 triliun</td>'));
+    assert.ok(gamblingPage.includes('href="#melawan-judi-online"'));
+    assert.ok(gamblingPage.includes('memilih untuk tidak mempertaruhkan masa depannya.'));
+    assert.ok(gamblingPage.includes('Republik Indonesia. Kitab Undang-Undang Hukum Pidana (KUHP).</li>'));
+    assert.ok(!gamblingPage.includes('article-cover'));
+    assert.ok(readingMinutes(gambling) >= 10);
+    const gamblingPreview = renderToStaticMarkup(createElement(ArticleList, { entries: [gambling] }));
+    assert.ok(!gamblingPreview.includes('article-cover'));
+    const hoaks = articles.find(article => article.slug === 'melawan-hoaks-dan-disinformasi-sebagai-wujud-bela-negara');
+    assert.ok(listing.indexOf(gambling.title) < listing.indexOf(hoaks.title), 'New entry must lead articles on same date');
     assert.equal(hoaks.slug, 'melawan-hoaks-dan-disinformasi-sebagai-wujud-bela-negara');
     assert.equal(hoaks.date, '2026-12-07');
     assert.equal(hoaks.sections.length, 7);
