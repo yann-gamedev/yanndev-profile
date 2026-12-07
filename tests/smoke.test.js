@@ -45,7 +45,26 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const image of [firstArticle.cover, firstArticle.sections[1].image]) {
       assert.ok(existsSync(resolve('public', `.${image.src}`)));
     }
-    const localProducts = getPublishedArticles()[0];
+    const hoaks = getPublishedArticles()[0];
+    assert.equal(hoaks.slug, 'melawan-hoaks-dan-disinformasi-sebagai-wujud-bela-negara');
+    assert.equal(hoaks.date, '2026-12-07');
+    assert.equal(hoaks.sections.length, 7);
+    assert.equal(hoaks.references.length, 23);
+    assert.ok(listing.includes(`href="/articles/${hoaks.slug}/"`));
+    const hoaksPage = renderToStaticMarkup(createElement(ArticlesPage, { pathname: `/articles/${hoaks.slug}/` }));
+    assert.equal((hoaksPage.match(/<table>/g) ?? []).length, 2);
+    assert.equal((hoaksPage.match(/<h3>/g) ?? []).length, 14);
+    assert.equal((hoaksPage.match(/<strong>/g) ?? []).length, 18);
+    assert.ok(hoaksPage.includes('<td>411.055</td><td>Rp9 triliun</td>'));
+    assert.ok(hoaksPage.includes('href="#literasi-digital-sebagai-bela-negara"'));
+    assert.ok(hoaksPage.includes('warganya tidak mudah diperdaya.'));
+    assert.ok(hoaksPage.includes('Undang-Undang Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi.</li>'));
+    assert.ok(!hoaksPage.includes('article-cover'));
+    assert.ok(readingMinutes(hoaks) >= 10);
+    const hoaksPreview = renderToStaticMarkup(createElement(ArticleList, { entries: [hoaks] }));
+    assert.ok(!hoaksPreview.includes('article-cover'));
+    const localProducts = articles.find(article => article.slug === 'cinta-tanah-air-dalam-keranjang-belanja');
+    assert.ok(listing.indexOf(hoaks.title) < listing.indexOf(localProducts.title), 'Newest article must be first');
     assert.equal(localProducts.slug, 'cinta-tanah-air-dalam-keranjang-belanja');
     assert.equal(localProducts.date, '2026-12-06');
     assert.ok(listing.indexOf(localProducts.title) < listing.indexOf(firstArticle.title), 'Newest article must be first');

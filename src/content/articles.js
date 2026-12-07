@@ -1,9 +1,11 @@
 import borneo from './borneo.js';
 import agentContext from './agent-context.js';
 import produkLokal from './produk-lokal.js';
+import hoaksDisinformasi from './hoaks-disinformasi.js';
 
 // Duplicate this draft to add an article. Only published: true appears publicly.
 export const articles = [
+  hoaksDisinformasi,
   produkLokal,
   agentContext,
   borneo,
