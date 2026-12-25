@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { Asset, Boot, Clock, ScrambleLink, Skill, Viewer } from './components';
 import useAnimations from './useAnimations';
 import { ArticlesPreview } from './Articles';
+import { gamePage } from './Game';
 
 export default function App() {
   const [filter, setFilter] = useState('all');
@@ -350,8 +351,24 @@ export default function App() {
             </div>
           </div>
         </article>
+        <article className="card card--game reveal" style={{'--c': '#F2A516'}}>
+          <div className="card__top"><span>GAME · WINDOWS</span><span>02</span></div>
+          <Asset className="card__media" base="assets/game/kartu" />
+          <div className="card__body">
+            <h3>Baja &amp; Bayang</h3>
+            <p>
+              A story-driven pixel RPG. The king sends you to a village where people are coughing up
+              black fluid and nobody knows why. Play as Bima the Knight or Rangga the Assassin.
+              The free test build covers Chapters 1 to 3, in Indonesian and English.
+            </p>
+            <div className="tags"><span>GODOT</span><span>GDSCRIPT</span><span>PIXEL ART</span></div>
+            <div className="card__links">
+              <a href={gamePage.path} className="btn btn--solid">▸ VIEW GAME</a>
+            </div>
+          </div>
+        </article>
         <article className="card card--cta reveal">
-          <div className="card__top"><span>MORE</span><span>02</span></div>
+          <div className="card__top"><span>MORE</span><span>03</span></div>
           <div className="card__body">
             <p className="label">GITHUB.COM/YANN-GAMEDEV</p>
             <h3>More projects on GitHub</h3>

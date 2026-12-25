@@ -15,6 +15,7 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     for (const id of ['top', 'about', 'stack', 'work', 'journey', 'achievements', 'articles', 'contact']) {
       assert.ok(html.includes(`id="${id}" data-section="true"`), `Missing section: ${id}`);
     }
+    assert.ok(html.includes('href="/baja-bayang/"'), 'Home must link to the game page');
     assert.equal((html.match(/class="skill"/g) ?? []).length, 18);
     assert.equal((html.match(/class="badge-card"/g) ?? []).length, 10);
     assert.equal((html.match(/class="badge-card__view"/g) ?? []).length, 9);
