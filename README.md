@@ -61,4 +61,4 @@ Artikel kedua, **Jadi Orchestrator, Bukan Tukang Ketik: Panduan Agent Context un
 
 ## Halaman game
 
-`/baja-bayang/` adalah halaman unduhan game **Baja & Bayang**: isinya di `src/Game.jsx`, gayanya di `src/game.css`, gambarnya di `public/assets/game/`. Zip game disimpan di GitHub Releases repo ini, bukan di dalam repo. Untuk versi baru, buat release baru lalu ganti `downloadUrl` dan nomor versi di `src/Game.jsx`. Selama uji coba, halaman ini tidak ditautkan dari beranda dan memakai `noindex`; hapus `noindex: true` di `scripts/build-articles.js` saat rilis.
+`/baja-bayang/` adalah halaman unduhan game **Baja & Bayang**: isinya di `src/Game.jsx`, gayanya di `src/game.css`, gambarnya di `public/assets/game/`. Zip game disimpan di GitHub Releases repo ini, bukan di dalam repo. Untuk versi baru, buat release baru lalu ganti `downloadUrl` dan nomor versi di `src/Game.jsx`. Selama uji coba, halaman ini ditautkan dari kartu proyek di beranda, tetapi masih memakai `noindex`; hapus `noindex: true` di `scripts/build-articles.js` saat rilis.

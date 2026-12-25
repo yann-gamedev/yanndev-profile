@@ -107,3 +107,8 @@ ul.game__text { padding-left: 1.4em; }
   .game-hero__stage { width: 100%; justify-content: center; }
   .game-hero__stage .hero-sprite { margin-left: 0; }
 }
+
+/* ---------- Kartu di beranda ---------- */
+.card--game h3 { font-family: var(--f-term); font-weight: 400; font-size: clamp(32px, 3.2vw, 42px); line-height: 1; }
+.card--game .card__media { image-rendering: pixelated; }
+.card--cta:nth-child(odd) { grid-column: 1 / -1; }
