@@ -1,0 +1,109 @@
+/* ---------- Halaman game Baja & Bayang ---------- */
+.game { --night: #090813; --paper: #fff3d0; --sky: #9fd8e8; --gold: #ffd873; padding-top: var(--nav-h); }
+.game :is(a, button):focus-visible { outline: 2px solid var(--fg); outline-offset: 4px; }
+
+/* Sprite 8 bingkai, 48x40 piksel per bingkai. --z: perbesaran bilangan bulat. */
+.hero-sprite {
+  display: block; width: calc(48px * var(--z)); height: calc(40px * var(--z));
+  background-size: calc(384px * var(--z)) calc(40px * var(--z));
+  image-rendering: pixelated; animation: sprite-idle 1.07s steps(8) infinite;
+}
+.hero-sprite--bima { background-image: url(/assets/game/bima.webp); }
+.hero-sprite--rangga { background-image: url(/assets/game/rangga.webp); animation-delay: -.4s; }
+@keyframes sprite-idle { to { background-position-x: calc(-384px * var(--z)); } }
+
+/* Layar judul: pemandangan 900x300 piksel; puncak bukitnya ada di x=478. */
+.title-screen {
+  --z: 3; --peak: 72vw;
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; align-items: center;
+  min-height: min(780px, calc(100svh - var(--nav-h)));
+  background: linear-gradient(#20459e 60%, var(--night) 60%); color: var(--paper);
+}
+.title-screen__scene {
+  position: absolute; z-index: -1; bottom: calc(-12px * var(--z)); left: calc(var(--peak) - 478px * var(--z));
+  width: calc(900px * var(--z)); height: calc(300px * var(--z));
+  background: url(/assets/game/latar.webp) 0 0 / 100% 100%; image-rendering: pixelated;
+}
+/* Kaki tokoh ada di (22, 36) pada bingkainya; tanah puncak bukit di y=210. */
+.title-screen__scene .hero-sprite { position: absolute; top: calc(174px * var(--z)); filter: brightness(.86); }
+.title-screen__scene .hero-sprite--bima { left: calc(433px * var(--z)); }
+.title-screen__scene .hero-sprite--rangga { left: calc(461px * var(--z)); }
+.title-screen::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, rgba(18, 16, 31, .86) 0 28%, transparent 62%);
+}
+.title-screen__scene { z-index: -2; }
+.title-screen__inner { width: min(440px, 100%); padding: 40px var(--gutter); box-sizing: content-box; }
+.title-screen h1 { margin: 0 0 28px; line-height: 0; }
+.title-screen h1 img { width: calc(132px * var(--z)); max-width: 100%; height: auto; }
+.title-screen__lead { max-width: 46ch; margin: 0 0 28px; font-size: 16px; }
+.title-menu { list-style: none; margin: 0; padding: 0; font-family: var(--f-pixel); font-size: 22px; }
+.title-menu a { display: block; padding: 6px 16px; border-left: 4px solid transparent; }
+.title-menu .title-menu__main { padding-block: 12px; margin-bottom: 6px; font-size: 30px; line-height: 1.15; }
+.title-menu small { display: block; margin-top: 4px; font-family: var(--f-mono); font-size: 14px; color: var(--paper); }
+/* Seperti di game: satu pilihan selalu tersorot, dan sorotannya mengikuti kursor atau fokus. */
+.title-menu__main, .title-menu a:is(:hover, :focus-visible) { background: #4a4178; border-left-color: var(--gold); color: var(--gold); }
+.title-menu:has(li:not(:first-child) a:is(:hover, :focus-visible)) .title-menu__main { background: rgba(74, 65, 120, .45); border-left-color: transparent; color: var(--paper); }
+.game .title-menu a:focus-visible { outline-color: var(--paper); }
+.title-screen__phone { display: none; }
+
+.game__body { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) var(--gutter); display: grid; gap: clamp(64px, 9vw, 112px); }
+.game__body section { min-width: 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
+.game__body h2 { margin: 0 0 18px; font-family: var(--f-pixel); font-weight: 600; font-size: clamp(32px, 4.4vw, 52px); line-height: 1.05; }
+.game__text { max-width: 66ch; margin: 0 0 24px; }
+ul.game__text { padding-left: 1.4em; }
+.game__body :is(p, li) a { text-decoration: underline; text-underline-offset: 4px; }
+
+.game-heroes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 36px; }
+.game-hero { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: center; padding: 20px; background: var(--panel); border: 1px solid var(--line); }
+.game-hero--bima { box-shadow: 6px 6px 0 #e2433f; }
+.game-hero--rangga { box-shadow: 6px 6px 0 #3fe0c5; }
+.game-hero__stage { --z: 4; width: 136px; height: 176px; overflow: hidden; display: flex; align-items: flex-end; background: linear-gradient(#20459e, #4a5fae 78%, #2f5a35 78% 81%, #35241f 81%); }
+.game-hero__stage .hero-sprite { flex: none; margin: 0 0 14px -22px; }
+/* Huruf B di Pixelify Sans terbaca seperti G, jadi nama tokoh dan tombol memakai font lain. */
+.game-hero h3 { margin: 0 0 8px; font-family: var(--f-term); font-size: 38px; font-weight: 400; line-height: 1; }
+.game-hero h3 span { font-size: .7em; font-weight: 500; color: var(--fg-60); }
+.game-hero p { margin: 0 0 12px; }
+.game-hero dl { margin: 0; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
+.game-hero dt { font-weight: 700; }
+.game-hero dd { margin: 0; color: var(--fg-60); }
+
+.game-shots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+.game-shots button { grid-column: span 3; display: flex; flex-direction: column; justify-content: flex-start; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-align: left; cursor: zoom-in; }
+.game-shots button:nth-child(1) { grid-column: span 4; grid-row: span 2; }
+.game-shots button:is(:nth-child(2), :nth-child(3)) { grid-column: span 2; }
+.game-shots img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid var(--line); }
+.game-shots button:hover img { border-color: var(--amber); }
+.game-shots span { display: block; margin-top: 6px; font-size: 14px; color: var(--fg-60); }
+
+.game-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 48px clamp(40px, 6vw, 88px); }
+.game-steps { margin: 0 0 20px; padding-left: 1.5em; }
+.game-steps li { margin-bottom: 12px; padding-left: 6px; }
+.game-steps li::marker { font-family: var(--f-pixel); font-size: 1.3em; }
+.game-keys { width: 100%; border-collapse: collapse; margin-bottom: 20px; }
+.game-keys :is(th, td) { padding: 8px 0; border-bottom: 1px solid var(--line); text-align: left; vertical-align: baseline; }
+.game-keys th { width: 42%; padding-right: 16px; font-weight: 700; }
+.game-keys td { color: var(--fg-60); }
+.game-keys kbd { display: inline-block; min-width: 28px; padding: 0 7px; margin-right: 4px; text-align: center; font-family: var(--f-mono); font-weight: 700; font-size: 14px; background: var(--gold); color: #221a08; box-shadow: 0 3px 0 #a87a1c; }
+.game-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 88px); padding-top: 40px; border-top: 1px solid var(--line); }
+.game__body .game-notes h2 { font-size: 28px; }
+
+@media (min-width: 2100px) { .title-screen { --z: 4; min-height: min(1040px, calc(100svh - var(--nav-h))); } }
+@media (max-width: 900px) {
+  .game-heroes, .game-guide, .game-notes { grid-template-columns: minmax(0, 1fr); }
+  .title-screen { --z: 2; --peak: 54vw; align-items: flex-start; min-height: 0; padding-bottom: 250px; }
+  .title-screen::before { background: linear-gradient(rgba(18, 16, 31, .74) 0 50%, transparent 78%); }
+  .title-screen__inner { box-sizing: border-box; padding-bottom: 0; }
+  .title-screen__phone { display: block; margin: 20px 0 0; padding: 10px 14px; background: rgba(18, 16, 31, .8); font-size: 14px; }
+  .title-menu .title-menu__main { font-size: 26px; }
+}
+@media (max-width: 600px) {
+  .game-shots { grid-template-columns: minmax(0, 1fr); }
+  .game-shots button:nth-child(n) { grid-column: auto; grid-row: auto; }
+}
+@media (max-width: 420px) {
+  .game-hero { grid-template-columns: minmax(0, 1fr); }
+  .game-hero__stage { width: 100%; justify-content: center; }
+  .game-hero__stage .hero-sprite { margin-left: 0; }
+}

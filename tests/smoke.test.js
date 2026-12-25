@@ -197,3 +197,19 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
     await server.close();
   }
 });
+
+test('game page offers the download, screenshots and controls', async () => {
+  const server = await createServer({ server: { middlewareMode: true } });
+  try {
+    const { default: GamePage, downloadUrl, gamePage } = await server.ssrLoadModule('/src/Game.jsx');
+    const html = renderToStaticMarkup(createElement(GamePage));
+    assert.equal((html.match(new RegExp(`href="${downloadUrl}"`, 'g')) ?? []).length, 3);
+    for (const id of ['pasang', 'kontrol', 'masukan']) assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), id);
+    const images = [...html.matchAll(/src="(\/assets\/game\/[^"]+)"/g)].map(match => match[1]);
+    assert.equal(images.length, 8);
+    const styles = [...readFileSync('src/game.css', 'utf8').matchAll(/url\((\/assets\/game\/[^)]+)\)/g)].map(match => match[1]);
+    for (const image of [...images, ...styles, gamePage.image]) assert.ok(existsSync(resolve('public', `.${image}`)), image);
+  } finally {
+    await server.close();
+  }
+});
