@@ -7,7 +7,7 @@ export const gamePage = {
   description: 'RPG pixel bercerita tentang dua utusan raja dan wabah hitam di Desa Wening. Gratis untuk Windows.',
   image: '/assets/game/bagikan.jpg',
 };
-// Berkas game ada di GitHub Releases repo ini, bukan di dalam repo, karena ukurannya 65 MB.
+// Berkas game ada di GitHub Releases repo ini, bukan di dalam repo, karena ukurannya 54 MB.
 export const downloadUrl = 'https://github.com/yann-gamedev/yanndev-profile/releases/download/baja-bayang-v1.0.0/BajaBayang-Windows.zip';
 
 const questions = [
@@ -83,7 +83,7 @@ export default function GamePage() {
           <h1><img src="/assets/game/judul.svg" alt="Baja &amp; Bayang" width="132" height="56" /></h1>
           <p className="title-screen__lead">Raja mengutusmu ke Desa Wening. Warganya batuk cairan hitam, dan tidak ada yang tahu dari mana wabah itu datang.</p>
           <ul className="title-menu">
-            <li><a className="title-menu__main" href={downloadUrl}>Unduh untuk Windows<small>Gratis, zip 65 MB, versi uji coba 1.0.0</small></a></li>
+            <li><a className="title-menu__main" href={downloadUrl}>Unduh untuk Windows<small>Gratis, zip 54 MB, versi uji coba 1.0.0</small></a></li>
             <li><a href="#pasang">Cara memasang</a></li>
             <li><a href="#kontrol">Kontrol</a></li>
             <li><a href="#masukan">Kirim masukan</a></li>
@@ -154,7 +154,7 @@ export default function GamePage() {
           <div lang="en">
             <h2>In English</h2>
             <p>A story-driven pixel RPG for 64-bit Windows. The king sends you to Desa Wening, where people are coughing up black fluid and nobody knows why. Play as Bima the Knight or Rangga the Assassin. To switch to English, press B in the main menu.</p>
-            <p><a href={downloadUrl}>Download for Windows</a> (free, 65 MB). Contains combat, illness, death and screen shake. Made with the help of AI (Claude).</p>
+            <p><a href={downloadUrl}>Download for Windows</a> (free, 54 MB). Contains combat, illness, death and screen shake. Made with the help of AI (Claude).</p>
             <p>© 2026 Christian Bagus Prasetya. All rights reserved. Free to play, but please don’t redistribute, unpack or reuse its contents without permission.</p>
           </div>
         </section>
