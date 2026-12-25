@@ -149,11 +149,13 @@ export default function GamePage() {
             <h2>Perlu diketahui</h2>
             <p>Ceritanya memuat pertarungan, penyakit, dan kematian. Layar bergetar saat bertarung, dan ada adegan yang meminta tombol ditekan berulang-ulang.</p>
             <p>Cerita dan arahan oleh Chris. Gambar, suara, kode, dan sebagian naskahnya dibuat dengan bantuan AI (Claude). Dibuat dengan Godot Engine.</p>
+            <p>© 2026 Christian Bagus Prasetya. Semua hak dilindungi. Game ini gratis dimainkan, tetapi isinya tidak boleh disebarkan ulang, dibongkar, atau dipakai untuk karya lain tanpa izin.</p>
           </div>
           <div lang="en">
             <h2>In English</h2>
             <p>A story-driven pixel RPG for 64-bit Windows. The king sends you to Desa Wening, where people are coughing up black fluid and nobody knows why. Play as Bima the Knight or Rangga the Assassin. To switch to English, press B in the main menu.</p>
             <p><a href={downloadUrl}>Download for Windows</a> (free, 65 MB). Contains combat, illness, death and screen shake. Made with the help of AI (Claude).</p>
+            <p>© 2026 Christian Bagus Prasetya. All rights reserved. Free to play, but please don’t redistribute, unpack or reuse its contents without permission.</p>
           </div>
         </section>
       </div>
