@@ -58,3 +58,7 @@ Draft tidak tampil dan tidak memiliki halaman publik. Jangan menyimpan informasi
 Artikel kedua, **Jadi Orchestrator, Bukan Tukang Ketik: Panduan Agent Context untuk Pemula**, ada di `src/content/agent-context.js`, diimpor melalui `src/content/articles.js`, dengan tanggal 29 November 2026 sesuai PDF `Artikel2.pdf`. Empat tabel, contoh `AGENT.md`, sembilan langkah workflow, dan teks artikel dipertahankan. Dua gambar PDF diekstrak sebagai WebP di `public/assets/articles/`; diagram workflow dipakai sebagai sampul tanpa dipotong, screenshot prompt disertai transkrip yang bisa dibaca dan disalin. Website tetap statis, tanpa CMS atau backend.
 
 `src/Articles.jsx` berisi daftar, halaman baca, daftar isi (sidebar desktop dan disclosure di HP), estimasi waktu baca, tabel, kode, daftar bernomor, referensi, dan tombol berbagi. Gaya tambahan ada di `src/articles.css`; CSS lama tetap terpisah. Halaman artikel memakai navigasi link biasa tanpa dependency router tambahan.
+
+## Halaman game
+
+`/baja-bayang/` adalah halaman unduhan game **Baja & Bayang**: isinya di `src/Game.jsx`, gayanya di `src/game.css`, gambarnya di `public/assets/game/`. Zip game disimpan di GitHub Releases repo ini, bukan di dalam repo. Untuk versi baru, buat release baru lalu ganti `downloadUrl` dan nomor versi di `src/Game.jsx`. Selama uji coba, halaman ini tidak ditautkan dari beranda dan memakai `noindex`; hapus `noindex: true` di `scripts/build-articles.js` saat rilis.
