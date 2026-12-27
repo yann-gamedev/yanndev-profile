@@ -47,6 +47,12 @@
 .title-menu:has(li:not(:first-child) a:is(:hover, :focus-visible)) .title-menu__main { background: rgba(74, 65, 120, .45); border-left-color: transparent; color: var(--paper); }
 .game .title-menu a:focus-visible { outline-color: var(--paper); }
 .title-screen__phone { display: none; }
+/* Pilihan bahasa ada di kanan atas, sama seperti di layar judul game. */
+.title-lang { position: absolute; top: 20px; right: var(--gutter); display: flex; background: rgba(18, 16, 31, .8); font-size: 14px; }
+.title-lang a { padding: 8px 14px; }
+.title-lang a[aria-current] { background: #4a4178; color: var(--gold); }
+.title-lang a:hover { color: var(--gold); }
+.game .title-lang a:focus-visible { outline-color: var(--paper); outline-offset: 2px; }
 
 .game__body { max-width: 1180px; margin: 0 auto; padding: clamp(56px, 8vw, 104px) var(--gutter); display: grid; gap: clamp(64px, 9vw, 112px); }
 .game__body section { min-width: 0; scroll-margin-top: calc(var(--nav-h) + 24px); }
@@ -86,15 +92,18 @@ ul.game__text { padding-left: 1.4em; }
 .game-keys th { width: 42%; padding-right: 16px; font-weight: 700; }
 .game-keys td { color: var(--fg-60); }
 .game-keys kbd { display: inline-block; min-width: 28px; padding: 0 7px; margin-right: 4px; text-align: center; font-family: var(--f-mono); font-weight: 700; font-size: 14px; background: var(--gold); color: #221a08; box-shadow: 0 3px 0 #a87a1c; }
-.game-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 40px clamp(40px, 6vw, 88px); padding-top: 40px; border-top: 1px solid var(--line); }
+.game-notes { display: grid; grid-template-columns: 1fr 2fr; gap: 20px clamp(40px, 6vw, 88px); padding-top: 40px; border-top: 1px solid var(--line); }
 .game__body .game-notes h2 { font-size: 28px; }
+.game-notes p { max-width: 66ch; }
+.game-notes p:first-child { margin-top: 0; }
 
 @media (min-width: 2100px) { .title-screen { --z: 4; min-height: min(1040px, calc(100svh - var(--nav-h))); } }
 @media (max-width: 900px) {
   .game-heroes, .game-guide, .game-notes { grid-template-columns: minmax(0, 1fr); }
   .title-screen { --z: 2; --peak: 54vw; align-items: flex-start; min-height: 0; padding-bottom: 250px; }
   .title-screen::before { background: linear-gradient(rgba(18, 16, 31, .74) 0 50%, transparent 78%); }
-  .title-screen__inner { box-sizing: border-box; padding-bottom: 0; }
+  .title-lang { top: 16px; right: auto; left: var(--gutter); }
+  .title-screen__inner { box-sizing: border-box; padding-top: 80px; padding-bottom: 0; }
   .title-screen__phone { display: block; margin: 20px 0 0; padding: 10px 14px; background: rgba(18, 16, 31, .8); font-size: 14px; }
   .title-menu .title-menu__main { font-size: 26px; }
 }

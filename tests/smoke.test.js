@@ -199,17 +199,24 @@ test('portfolio keeps all sections, skills, previews and deployment settings', a
   }
 });
 
-test('game page offers the download, screenshots and controls', async () => {
+test('game page offers the download, screenshots and controls in both languages', async () => {
   const server = await createServer({ server: { middlewareMode: true } });
   try {
-    const { default: GamePage, downloadUrl, gamePage } = await server.ssrLoadModule('/src/Game.jsx');
-    const html = renderToStaticMarkup(createElement(GamePage));
-    assert.equal((html.match(new RegExp(`href="${downloadUrl}"`, 'g')) ?? []).length, 3);
-    for (const id of ['pasang', 'kontrol', 'masukan']) assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), id);
-    const images = [...html.matchAll(/src="(\/assets\/game\/[^"]+)"/g)].map(match => match[1]);
-    assert.equal(images.length, 8);
+    const { default: GamePage, downloadUrl, gamePages } = await server.ssrLoadModule('/src/Game.jsx');
+    const { gameText } = await server.ssrLoadModule('/src/gameText.jsx');
+    assert.deepEqual(gamePages.map(page => page.path), ['/baja-bayang/', '/baja-bayang/en/']);
+    assert.deepEqual(Object.keys(gameText.en), Object.keys(gameText.id));
+    for (const key of ['heroes', 'shots', 'controls', 'questions', 'notes']) assert.equal(gameText.en[key].length, gameText.id[key].length, key);
     const styles = [...readFileSync('src/game.css', 'utf8').matchAll(/url\((\/assets\/game\/[^)]+)\)/g)].map(match => match[1]);
-    for (const image of [...images, ...styles, gamePage.image]) assert.ok(existsSync(resolve('public', `.${image}`)), image);
+    for (const page of gamePages) {
+      const html = renderToStaticMarkup(createElement(GamePage, { pathname: page.path }));
+      assert.equal((html.match(new RegExp(`href="${downloadUrl}"`, 'g')) ?? []).length, 2);
+      for (const id of ['pasang', 'kontrol', 'masukan']) assert.ok(html.includes(`id="${id}"`) && html.includes(`href="#${id}"`), id);
+      for (const other of gamePages) assert.ok(html.includes(`href="${other.path}"`), `${page.path} must link to ${other.path}`);
+      const images = [...html.matchAll(/src="(\/assets\/game\/[^"]+)"/g)].map(match => match[1]);
+      assert.equal(images.length, 8);
+      for (const image of [...images, ...styles, page.image]) assert.ok(existsSync(resolve('public', `.${image}`)), image);
+    }
   } finally {
     await server.close();
   }
